@@ -42,4 +42,12 @@ go.work
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 
+# other
+.bsp/
+.metals/
+.scala-build/
+
+## vscode
+.vscode/
+
 # End of https://www.toptal.com/developers/gitignore/api/scala,crystal,go
