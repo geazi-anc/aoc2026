@@ -1,22 +1,20 @@
 import scala.io.Source
 import scala.util.Using
 
-def readAndParseInput(): List[Int] = Using(Source.fromFile("input.txt"))(
-  _.getLines().toList
-).getOrElse(List.empty[String]).map(_.toInt)
+def readAndParseInput(): List[Int] =
+  Using(Source.fromFile("input.txt"))(_.getLines().toList).get.map(_.toInt)
 
 def getFrequencyOf(ids: List[Int]): List[(id: Int, freq: Int)] =
   ids.groupBy(x => x).map((k, v) => k -> v.length).toList
 
 def part1(ids: List[Int]): Int = getFrequencyOf(ids)
-  .sortBy(_.freq)
-  .reverse
+  .sortWith((x, y) => x.freq > y.freq)
   .take(3)
   .map(_.id)
   .reduce((l, r) => l * r)
 
 def part2(ids: List[Int]): Int = getFrequencyOf(ids)
-  .sortBy(_.freq)
+  .sortWith((x, y) => x.freq < y.freq)
   .take(3)
   .map(_.id)
   .reduce((l, r) => l * r)
