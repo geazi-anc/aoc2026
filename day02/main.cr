@@ -33,8 +33,9 @@ end
 def rearrange(waypoints : Array(Waypoint)) : Array(Waypoint)
   counts = waypoints.tally
   rearranged = Array(Waypoint).new
+  current = Waypoint::Red
 
-  waypoints.reduce(Waypoint::Red) do |current, _|
+  waypoints.each do
     farthest, count = counts.max_by { |k, _| current.distance_to k }
 
     if count == 1
@@ -44,7 +45,7 @@ def rearrange(waypoints : Array(Waypoint)) : Array(Waypoint)
     end
 
     rearranged << farthest
-    farthest
+    current = farthest
   end
 
   rearranged
